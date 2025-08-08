@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement - Barreau de Kinshasa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .payment-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .payment-title {
+            font-size: 2rem;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-subtitle {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+
+        .payment-amount {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .amount-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .amount-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .payment-methods {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-method {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .payment-method:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+        }
+
+        .payment-method.selected {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .payment-method-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .mpesa-icon {
+            background: #00a651;
+        }
+
+        .orange-icon {
+            background: #ff6600;
+        }
+
+        .visa-icon {
+            background: linear-gradient(135deg, #1a1f71, #00539c);
+        }
+
+        .payment-method-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .payment-method-description {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .payment-form {
+            display: none;
+        }
+
+        .payment-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .card-input-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .payment-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn-pay {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-pay-primary {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            box-shadow: 0 4px 6px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-pay-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(30, 58, 138, 0.4);
+        }
+
+        .btn-pay-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        .btn-pay-secondary:hover {
+            background: #4b5563;
+        }
+
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            display: none;
+            background: #ef4444;
+            color: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .payment-container {
+                margin: 1rem;
+                padding: 1rem;
+            }
+
+            .card-input-group {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-actions {
+                flex-direction: column;
+            }
+
+            .payment-method-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Payment Container -->
+    <div class="payment-container">
+        <div class="payment-header">
+            <h1 class="payment-title">Paiement de l'Inscription</h1>
+            <p class="payment-subtitle">Complétez votre inscription en effectuant le paiement</p>
+        </div>
+
+        <div class="payment-amount">
+            <div class="amount-label">Montant à payer</div>
+            <div class="amount-value">$150 USD</div>
+            <div class="amount-label">Frais d'inscription au Barreau de Kinshasa</div>
+        </div>
+
+        <div class="payment-methods">
+            <div class="payment-method" data-method="mpesa">
+                <div class="payment-method-header">
+                    <div class="payment-icon mpesa-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div>
+                        <div class="payment-method-title">M-Pesa</div>
+                        <div class="payment-method-description">Paiement mobile via M-Pesa</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-method" data-method="orange">
+                <div class="payment-method-header">
+                    <div class="payment-icon orange-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div>
+                        <div class="payment-method-title">Orange Money</div>
+                        <div class="payment-method-description">Paiement mobile via Orange Money</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-method" data-method="visa">
+                <div class="payment-method-header">
+                    <div class="payment-icon visa-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <div class="payment-method-title">Carte Visa</div>
+                        <div class="payment-method-description">Paiement par carte bancaire</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- M-Pesa Payment Form -->
+        <form class="payment-form" id="mpesaForm">
+            <div class="form-group">
+                <label for="mpesaPhone">Numéro de téléphone M-Pesa *</label>
+                <input type="tel" id="mpesaPhone" name="mpesaPhone" placeholder="+243 XXX XXX XXX" required>
+            </div>
+            <div class="form-group">
+                <label for="mpesaName">Nom complet *</label>
+                <input type="text" id="mpesaName" name="mpesaName" placeholder="Votre nom complet" required>
+            </div>
+        </form>
+
+        <!-- Orange Money Payment Form -->
+        <form class="payment-form" id="orangeForm">
+            <div class="form-group">
+                <label for="orangePhone">Numéro de téléphone Orange Money *</label>
+                <input type="tel" id="orangePhone" name="orangePhone" placeholder="+243 XXX XXX XXX" required>
+            </div>
+            <div class="form-group">
+                <label for="orangeName">Nom complet *</label>
+                <input type="text" id="orangeName" name="orangeName" placeholder="Votre nom complet" required>
+            </div>
+        </form>
+
+        <!-- Visa Card Payment Form -->
+        <form class="payment-form" id="visaForm">
+            <div class="form-group">
+                <label for="cardNumber">Numéro de carte *</label>
+                <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" required>
+            </div>
+            <div class="card-input-group">
+                <div class="form-group">
+                    <label for="cardName">Nom sur la carte *</label>
+                    <input type="text" id="cardName" name="cardName" placeholder="Nom complet" required>
+                </div>
+                <div class="form-group">
+                    <label for="cardExpiry">Date d'expiration *</label>
+                    <input type="text" id="cardExpiry" name="cardExpiry" placeholder="MM/YY" required>
+                </div>
+                <div class="form-group">
+                    <label for="cardCvv">CVV *</label>
+                    <input type="text" id="cardCvv" name="cardCvv" placeholder="123" required>
+                </div>
+            </div>
+        </form>
+
+        <div class="payment-actions">
+            <button type="button" class="btn-pay btn-pay-secondary" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i>
+                Retour
+            </button>
+            <button type="button" class="btn-pay btn-pay-primary" id="payButton" onclick="processPayment()">
+                <i class="fas fa-lock"></i>
+                Payer $150 USD
+            </button>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Traitement du paiement en cours...</p>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="errorText"></span>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Paiement réussi !</h3>
+            <p>Votre inscription a été traitée avec succès.</p>
+            <p><strong>Vérifiez votre email</strong> pour recevoir la confirmation et les instructions suivantes.</p>
+            <p>Un reçu de paiement vous sera envoyé dans les prochaines minutes.</p>
+        </div>
+    </div>
+
+    <script>
+        let selectedPaymentMethod = null;
+
+        // Initialize payment methods
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePaymentMethods();
+        });
+
+        function initializePaymentMethods() {
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    // Remove selected class from all methods
+                    paymentMethods.forEach(m => m.classList.remove('selected'));
+                    
+                    // Add selected class to clicked method
+                    this.classList.add('selected');
+                    
+                    // Hide all payment forms
+                    document.querySelectorAll('.payment-form').forEach(form => {
+                        form.classList.remove('active');
+                    });
+                    
+                    // Show selected payment form
+                    const methodType = this.dataset.method;
+                    selectedPaymentMethod = methodType;
+                    
+                    const form = document.getElementById(methodType + 'Form');
+                    if (form) {
+                        form.classList.add('active');
+                    }
+                    
+                    // Update pay button text
+                    updatePayButtonText(methodType);
+                });
+            });
+        }
+
+        function updatePayButtonText(method) {
+            const payButton = document.getElementById('payButton');
+            const methodNames = {
+                'mpesa': 'Payer avec M-Pesa',
+                'orange': 'Payer avec Orange Money',
+                'visa': 'Payer avec Visa'
+            };
+            
+            payButton.innerHTML = `<i class="fas fa-lock"></i> ${methodNames[method]} - $150 USD`;
+        }
+
+        function validatePaymentForm() {
+            const form = document.querySelector('.payment-form.active');
+            if (!form) {
+                showError('Veuillez sélectionner une méthode de paiement');
+                return false;
+            }
+
+            const inputs = form.querySelectorAll('input[required]');
+            for (let input of inputs) {
+                if (!input.value.trim()) {
+                    showError(`Veuillez remplir le champ "${input.previousElementSibling.textContent.replace('*', '')}"`);
+                    input.focus();
+                    return false;
+                }
+            }
+
+            // Additional validation for card details
+            if (selectedPaymentMethod === 'visa') {
+                const cardNumber = document.getElementById('cardNumber').value;
+                const cardExpiry = document.getElementById('cardExpiry').value;
+                const cardCvv = document.getElementById('cardCvv').value;
+
+                if (!/^\d{4}\s\d{4}\s\d{4}\s\d{4}$/.test(cardNumber.replace(/\s/g, ''))) {
+                    showError('Numéro de carte invalide');
+                    return false;
+                }
+
+                if (!/^\d{2}\/\d{2}$/.test(cardExpiry)) {
+                    showError('Format de date d\'expiration invalide (MM/YY)');
+                    return false;
+                }
+
+                if (!/^\d{3,4}$/.test(cardCvv)) {
+                    showError('CVV invalide');
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        function processPayment() {
+            if (!validatePaymentForm()) {
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('errorMessage').classList.remove('show');
+            document.getElementById('successMessage').classList.remove('show');
+
+            // Simulate payment processing
+            setTimeout(() => {
+                // Simulate successful payment
+                document.getElementById('loading').classList.remove('show');
+                document.getElementById('successMessage').classList.add('show');
+                
+                // Scroll to success message
+                document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+                
+                // Send confirmation email (simulated)
+                sendConfirmationEmail();
+            }, 3000);
+        }
+
+        function sendConfirmationEmail() {
+            // Simulate sending confirmation email
+            console.log('Envoi de l\'email de confirmation...');
+            
+            // In a real application, this would make an API call to send the email
+            setTimeout(() => {
+                console.log('Email de confirmation envoyé avec succès');
+            }, 1000);
+        }
+
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            errorText.textContent = message;
+            errorMessage.classList.add('show');
+            
+            // Hide error after 5 seconds
+            setTimeout(() => {
+                errorMessage.classList.remove('show');
+            }, 5000);
+        }
+
+        function goBack() {
+            // In a real application, this would go back to the registration form
+            window.history.back();
+        }
+
+        // Card number formatting
+        document.getElementById('cardNumber')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            value = value.replace(/\D/g, '');
+            value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+            e.target.value = value.substring(0, 19);
+        });
+
+        // Expiry date formatting
+        document.getElementById('cardExpiry')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value.substring(0, 5);
+        });
+
+        // CVV formatting
+        document.getElementById('cardCvv')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            e.target.value = value.substring(0, 4);
+        });
+    </script>
+</body>
+</html>

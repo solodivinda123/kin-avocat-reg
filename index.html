@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barreau de Kinshasa - Inscription des Avocats</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Province de Kinshasa</h1>
+                    <p>Barreau de Kinshasa</p>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="nav-content">
+            <div class="nav-brand">
+                <h2>AVOCATS</h2>
+            </div>
+            <div class="nav-search">
+                <div class="search-container">
+                    <input type="text" placeholder="Rechercher un avocat..." class="search-input">
+                    <button class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <button class="qr-scanner-btn" onclick="openQRScanner()">
+                    <i class="fas fa-qrcode"></i>
+                    Scanner le code QR
+                </button>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Accueil</a></li>
+                <li><a href="À propos de la plateforme.html" class="nav-link active">À propos de la plateforme</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-background">
+            <div class="hero-slides">
+                <div class="hero-slide active" style="background-image: url('assets/images/smart-slide-design.svg')">
+                    <div class="slide-overlay"></div>
+                </div>
+                <div class="hero-slide" style="background-image: url('assets/images/hero-slide-2.svg')">
+                    <div class="slide-overlay"></div>
+                </div>
+                <div class="hero-slide" style="background-image: url('assets/images/hero-slide-3.svg')">
+                    <div class="slide-overlay"></div>
+                </div>
+            </div>
+            <div class="hero-slide-controls">
+                <button class="slide-btn prev-btn" onclick="changeSlide(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="slide-indicators">
+                    <span class="indicator active" onclick="goToSlide(0)"></span>
+                    <span class="indicator" onclick="goToSlide(1)"></span>
+                    <span class="indicator" onclick="goToSlide(2)"></span>
+                </div>
+                <button class="slide-btn next-btn" onclick="changeSlide(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Barreau de Kinshasa</h1>
+                <p class="hero-subtitle">Inscription des Avocats - République Démocratique du Congo</p>
+                <div class="hero-description">
+                    <p>Bienvenue sur la plateforme officielle d'inscription et de vérification des avocats de la ville province de Kinshasa. Accédez aux formulaires d'inscription et suivez le processus complet pour devenir membre du barreau.</p>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary hero-btn" onclick="showRegistrationForm()">
+                        <i class="fas fa-user-plus"></i>
+                        S'inscrire
+                    </button>
+                    <button class="btn btn-secondary hero-btn" onclick="openQRScanner()">
+                        <i class="fas fa-search"></i>
+                        Vérifier un avocat
+                    </button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Avocats inscrits</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Cabinet d'avocats</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support en ligne</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="sidebar-link"><i class="fas fa-circle"></i> Inscription des juristes</a></li>
+                    <li><a href="#" class="sidebar-link"><i class="fas fa-circle"></i> Inscription des fiscalistes</a></li>
+                    <li><a href="#" class="sidebar-link"><i class="fas fa-circle"></i> Procédure/Formulaire d'inscription</a></li>
+                    <li><a href="#" class="sidebar-link"><i class="fas fa-circle"></i> Formation professionnelle pratique</a></li>
+                    <li><a href="#" class="sidebar-link"><i class="fas fa-circle"></i> Formulaire PVT</a></li>
+                    <li><a href="#" class="sidebar-link"><i class="fas fa-circle"></i> Demande de carte d'identité d'avocat</a></li>
+                    <li><a href="#" class="sidebar-link"><i class="fas fa-circle"></i> Vérification de l'identité numérique</a></li>
+                    <li><a href="#" class="sidebar-link active"><i class="fas fa-circle"></i> Mon profil au barreau de l'État</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="main-title">Processus d'inscription / Formulaire</h1>
+                <h2 class="subtitle">Technologie au Service de la Justice</h2>
+                <p class="subtitle-description">Une solution complète conçue pour garantir la transparence, la sécurité et la fiabilité des informations liées à la profession d'avocat.</p>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="showProcessForm()">
+                    <i class="fas fa-file-alt"></i>
+                    Formulaire de processus d'inscription
+                </button>
+                <button class="btn btn-primary" onclick="downloadProcessPDF()">
+                    <i class="fas fa-file-pdf"></i>
+                    Guide d'inscription PDF
+                </button>
+            </div>
+
+            <!-- Registration Form Modal -->
+            <div id="registrationModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Formulaire d'Inscription - Avocat</h2>
+                        <span class="close" onclick="closeModal('registrationModal')">&times;</span>
+                    </div>
+                    <form id="registrationForm" class="registration-form">
+                        <div class="form-section">
+                            <h3>Informations Personnelles</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">Prénom *</label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Nom de famille *</label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="dateOfBirth">Date de naissance *</label>
+                                    <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="nationality">Nationalité *</label>
+                                    <select id="nationality" name="nationality" required>
+                                        <option value="">Sélectionner</option>
+                                        <option value="congolais">Congolais</option>
+                                        <option value="autre">Autre</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="idNumber">Numéro d'identité *</label>
+                                    <input type="text" id="idNumber" name="idNumber" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="passportNumber">Numéro de passeport</label>
+                                    <input type="text" id="passportNumber" name="passportNumber">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Coordonnées</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Adresse e-mail *</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Téléphone *</label>
+                                    <input type="tel" id="phone" name="phone" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Adresse physique *</label>
+                                <textarea id="address" name="address" rows="3" required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Formation et Qualifications</h3>
+                            <div class="form-group">
+                                <label for="university">Université d'obtention du diplôme *</label>
+                                <input type="text" id="university" name="university" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="degreeType">Type de diplôme *</label>
+                                    <select id="degreeType" name="degreeType" required>
+                                        <option value="">Sélectionner</option>
+                                        <option value="licence">Licence en Droit</option>
+                                        <option value="master">Master en Droit</option>
+                                        <option value="doctorat">Doctorat en Droit</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="graduationYear">Année d'obtention *</label>
+                                    <input type="number" id="graduationYear" name="graduationYear" min="1980" max="2024" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="barExam">Avez-vous réussi l'examen du barreau ? *</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="barExam" value="yes" required>
+                                        <span class="radio-custom"></span>
+                                        Oui
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="barExam" value="no" required>
+                                        <span class="radio-custom"></span>
+                                        Non
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Expérience Professionnelle</h3>
+                            <div class="form-group">
+                                <label for="experienceYears">Années d'expérience en pratique juridique</label>
+                                <input type="number" id="experienceYears" name="experienceYears" min="0" max="50">
+                            </div>
+                            <div class="form-group">
+                                <label for="specialization">Spécialisation(s)</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="specialization" value="civil">
+                                        <span class="checkbox-custom"></span>
+                                        Droit Civil
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="specialization" value="penal">
+                                        <span class="checkbox-custom"></span>
+                                        Droit Pénal
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="specialization" value="commercial">
+                                        <span class="checkbox-custom"></span>
+                                        Droit Commercial
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="specialization" value="administrative">
+                                        <span class="checkbox-custom"></span>
+                                        Droit Administratif
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="specialization" value="constitutional">
+                                        <span class="checkbox-custom"></span>
+                                        Droit Constitutionnel
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Documents Requis</h3>
+                            <div class="form-group">
+                                <label for="cv">CV détaillé *</label>
+                                <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="diploma">Copie du diplôme *</label>
+                                <input type="file" id="diploma" name="diploma" accept=".pdf,.jpg,.jpeg,.png" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="idDocument">Copie de la carte d'identité *</label>
+                                <input type="file" id="idDocument" name="idDocument" accept=".pdf,.jpg,.jpeg,.png" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="photo">Photo d'identité *</label>
+                                <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png" required>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Déclaration</h3>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="declaration" required>
+                                    <span class="checkbox-custom"></span>
+                                    Je déclare que toutes les informations fournies sont exactes et complètes *
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="terms" required>
+                                    <span class="checkbox-custom"></span>
+                                    J'accepte les termes et conditions du Barreau de Kinshasa *
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeModal('registrationModal')">Annuler</button>
+                            <button type="button" class="btn btn-primary" onclick="submitRegistrationAndPay()">
+                                <i class="fas fa-paper-plane"></i>
+                                Soumettre la demande
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Process Form Modal -->
+            <div id="processModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Processus d'Inscription - Étapes</h2>
+                        <span class="close" onclick="closeModal('processModal')">&times;</span>
+                    </div>
+                    <div class="process-content">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Soumission du formulaire</h3>
+                                <p>Remplissez et soumettez le formulaire d'inscription en ligne avec tous les documents requis.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>Vérification des documents</h3>
+                                <p>Le conseil vérifie l'authenticité et la complétude des documents soumis (2-3 semaines).</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>Entretien professionnel</h3>
+                                <p>Entretien avec un membre du conseil pour évaluer les compétences et l'éthique professionnelle.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h3>Examen du barreau</h3>
+                                <p>Passage de l'examen du barreau (si pas encore obtenu) pour valider les compétences juridiques.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h3>Décision du conseil</h3>
+                                <p>Le conseil délibère et prend une décision d'acceptation ou de rejet de la candidature.</p>
+                            </div>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h3>Inscription et carte d'identité</h3>
+                                <p>En cas d'acceptation, inscription officielle et délivrance de la carte d'identité d'avocat.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Barreau de Kinshasa</h3>
+                <p>Conseil de la Pratique Juridique</p>
+                <p>Province de Kinshasa, RDC</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-phone"></i> +243 123 456 789</p>
+                <p><i class="fas fa-envelope"></i> contact@barreau-kinshasa.cd</p>
+                <p><i class="fas fa-map-marker-alt"></i> Avenue du Commerce, Kinshasa</p>
+            </div>
+            <div class="footer-section">
+                <h3>Liens utiles</h3>
+                <ul>
+                    <li><a href="#">Règlement intérieur</a></li>
+                    <li><a href="#">Code de déontologie</a></li>
+                    <li><a href="#">Publications officielles</a></li>
+                    <li><a href="#">Formation continue</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Barreau de Kinshasa. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

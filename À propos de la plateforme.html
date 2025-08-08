@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos de la plateforme - Barreau de Kinshasa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: #1f2937;
+            background: #f8fafc;
+            margin: 0;
+            padding: 0;
+        }
+
+        .about-container {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 3rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .about-title {
+            font-size: 2.5rem;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .about-subtitle {
+            color: #6b7280;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        .about-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #374151;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid #1e3a8a;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #1e3a8a;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #3b82f6;
+            border-radius: 50%;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .about-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .objectives-list,
+        .features-list,
+        .impact-list {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+
+        .objectives-list li,
+        .features-list li,
+        .impact-list li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .objectives-list li:last-child,
+        .features-list li:last-child,
+        .impact-list li:last-child {
+            border-bottom: none;
+        }
+
+        .objectives-list li::before,
+        .features-list li::before,
+        .impact-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        .back-button i {
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .about-container {
+                margin: 2rem 1rem;
+                padding: 2rem;
+            }
+
+            .about-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="about-container">
+        <div class="about-header">
+            <h1 class="about-title">À propos de la plateforme</h1>
+            <p class="about-subtitle">Barreau de Kinshasa - Registre numérique officiel</p>
+        </div>
+
+        <div class="about-content">
+            <div class="section">
+                <h2 class="section-title">1. Contexte</h2>
+                <p>Dans un contexte où la transparence et la fiabilité des informations sont essentielles au bon fonctionnement de la justice, il devenait nécessaire de mettre en place un outil moderne et sécurisé permettant d'identifier et de certifier les avocats en exercice à Kinshasa.</p>
+                <p>L'augmentation des cas d'usurpation d'identité et l'absence d'un système centralisé rendaient difficile la vérification rapide et fiable des professionnels du droit.</p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">2. Objectifs</h2>
+                <p>Notre plateforme a été créée pour répondre à trois objectifs principaux :</p>
+                <ul class="objectives-list">
+                    <li>Centraliser l'inscription des avocats de Kinshasa dans un registre numérique officiel</li>
+                    <li>Garantir la fiabilité des informations grâce à une carte d'identité professionnelle dotée d'un QR code unique</li>
+                    <li>Faciliter la vérification publique et institutionnelle du statut professionnel d'un avocat</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">3. Fonctionnement</h2>
+                <p>Chaque avocat inscrit reçoit une carte d'identité professionnelle sécurisée, comportant un QR code inviolable.</p>
+                <p>Ce code, lorsqu'il est scanné, donne accès à un dossier en ligne contenant les informations officielles validées par l'autorité compétente :</p>
+                <ul class="features-list">
+                    <li>Nom complet</li>
+                    <li>Numéro de matricule</li>
+                    <li>Barreau d'appartenance</li>
+                    <li>Statut actuel (actif, suspendu, etc.)</li>
+                    <li>Date de délivrance et validité</li>
+                </ul>
+                <p>L'accès est instantané, disponible 24h/24 et 7j/7, aussi bien pour les institutions judiciaires que pour les citoyens.</p>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">4. Impact attendu</h2>
+                <p>En mettant en place ce système, nous visons à :</p>
+                <ul class="impact-list">
+                    <li>Renforcer la confiance entre les avocats, leurs clients et les autorités</li>
+                    <li>Réduire les fraudes et les usurpations d'identité</li>
+                    <li>Moderniser la gestion des inscriptions et contrôles au sein de la profession juridique</li>
+                    <li>Faciliter l'accès à l'information officielle pour tous</li>
+                </ul>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-button">
+            <i class="fas fa-arrow-left"></i>
+            Retour à l'accueil
+        </a>
+    </div>
+</body>
+</html>

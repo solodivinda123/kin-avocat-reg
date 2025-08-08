@@ -1,0 +1,111 @@
+{
+  "name": "barreau-kinshasa",
+  "version": "1.0.0",
+  "description": "Plateforme numérique officielle d'inscription et de vérification des avocats de Kinshasa",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "serve": "python -m http.server 8000",
+    "build": "echo 'No build process required for static site'",
+    "test": "echo 'No tests specified'",
+    "lint": "echo 'No linter configured'",
+    "format": "echo 'No formatter configured'"
+  },
+  "keywords": [
+    "barreau",
+    "kinshasa",
+    "avocats",
+    "inscription",
+    "verification",
+    "qr-code",
+    "paiement",
+    "rdc",
+    "congo",
+    "justice",
+    "plateforme-numerique",
+    "responsive",
+    "html5",
+    "css3",
+    "javascript"
+  ],
+  "author": {
+    "name": "Barreau de Kinshasa",
+    "email": "contact@barreau-kinshasa.cd",
+    "url": "https://barreau-kinshasa.cd"
+  },
+  "contributors": [
+    {
+      "name": "Équipe de Développement",
+      "email": "dev@barreau-kinshasa.cd"
+    }
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/votre-username/barreau-kinshasa.git"
+  },
+  "bugs": {
+    "url": "https://github.com/votre-username/barreau-kinshasa/issues"
+  },
+  "homepage": "https://github.com/votre-username/barreau-kinshasa#readme",
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "devDependencies": {},
+  "dependencies": {},
+  "optionalDependencies": {},
+  "peerDependencies": {},
+  "bundledDependencies": [],
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/votre-username"
+  },
+  "man": "./docs/man/barreau-kinshasa.1",
+  "directories": {
+    "lib": "assets/js",
+    "bin": "assets",
+    "man": "docs/man",
+    "doc": "docs",
+    "example": "examples",
+    "test": "tests"
+  },
+  "files": [
+    "index.html",
+    "styles.css",
+    "script.js",
+    "pay.html",
+    "qr.html",
+    "a-savoir-plus.html",
+    "À propos de la plateforme.html",
+    "assets/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md"
+  ],
+  "config": {
+    "port": 8000,
+    "host": "localhost"
+  }
+}

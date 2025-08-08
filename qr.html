@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vérification de l'identité numérique - Barreau de Kinshasa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <style>
+        .auth-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            min-height: 80vh;
+        }
+
+        .auth-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-title {
+            font-size: 2rem;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-subtitle {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            box-shadow: 0 4px 6px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(30, 58, 138, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+
+        .qr-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .qr-code {
+            margin: 2rem auto;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+
+        .verification-status {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-verified {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .admin-dashboard {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .user-table th,
+        .user-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .user-table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin: 0 0.25rem;
+        }
+
+        .btn-approve {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-reject {
+            background: #ef4444;
+            color: white;
+        }
+
+        .otp-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .otp-input {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .otp-input input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+        }
+
+        .otp-input input:focus {
+            border-color: #3b82f6;
+            outline: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .error-message {
+            background: #ef4444;
+            color: white;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .otp-input {
+                flex-wrap: wrap;
+            }
+
+            .user-table {
+                font-size: 0.9rem;
+            }
+
+            .user-table th,
+            .user-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Barreau de Kinshasa</h1>
+                    <p>Vérification de l'identité numérique</p>
+                </div>
+            </div>
+            <div class="header-links">
+                <a href="#" class="header-link">Accueil</a>
+                <span class="separator">|</span>
+                <a href="#" class="header-link">Contact</a>
+            </div>
+            <div class="header-icons">
+                <i class="fas fa-search search-icon"></i>
+                <i class="fas fa-bars menu-icon"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="nav-content">
+            <div class="nav-brand">
+                <h2>Vérification de l'identité numérique</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link active" onclick="showSection('auth')">Authentification</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('qr')">QR Code</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('otp')">Vérification OTP</a></li>
+                <li><a href="#" class="nav-link" onclick="showSection('admin')">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Authentication Section -->
+    <div id="auth-section" class="auth-container">
+        <!-- Registration Form -->
+        <div class="auth-section">
+            <div class="auth-header">
+                <h2 class="auth-title">Inscription</h2>
+                <p class="auth-subtitle">Créez votre compte pour la vérification d'identité</p>
+            </div>
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="regName">Nom complet *</label>
+                    <input type="text" id="regName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Adresse e-mail *</label>
+                    <input type="email" id="regEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Numéro de téléphone *</label>
+                    <input type="tel" id="regPhone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="regDob">Date de naissance *</label>
+                    <input type="date" id="regDob" name="dateOfBirth" required>
+                </div>
+                <div class="form-group">
+                    <label for="regNationalId">Numéro d'identité nationale *</label>
+                    <input type="text" id="regNationalId" name="nationalId" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Mot de passe *</label>
+                    <input type="password" id="regPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn-auth btn-primary">
+                    <i class="fas fa-user-plus"></i>
+                    S'inscrire
+                </button>
+            </form>
+        </div>
+
+        <!-- Login Form -->
+        <div class="auth-section">
+            <div class="auth-header">
+                <h2 class="auth-title">Connexion</h2>
+                <p class="auth-subtitle">Accédez à votre compte</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Adresse e-mail</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn-auth btn-primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Se connecter
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- QR Code Section -->
+    <div id="qr-section" class="auth-container hidden">
+        <div class="qr-section">
+            <div class="auth-header">
+                <h2 class="auth-title">QR Code d'Identité</h2>
+                <p class="auth-subtitle">Votre identifiant numérique sécurisé</p>
+            </div>
+            
+            <div id="qrCodeContainer" class="qr-code">
+                <div style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-qrcode" style="font-size: 3rem; color: #6b7280; margin-bottom: 1rem;"></i>
+                    <p>Connectez-vous pour voir votre QR code</p>
+                </div>
+            </div>
+            
+            <div id="verificationStatus" class="verification-status status-pending">
+                Statut: En attente de vérification
+            </div>
+            
+            <div class="auth-actions">
+                <button class="btn-auth btn-secondary" onclick="refreshQR()">
+                    <i class="fas fa-sync-alt"></i>
+                    Actualiser
+                </button>
+                <button class="btn-auth btn-primary" onclick="downloadQR()">
+                    <i class="fas fa-download"></i>
+                    Télécharger
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- OTP Verification Section -->
+    <div id="otp-section" class="auth-container hidden">
+        <div class="otp-section">
+            <div class="auth-header">
+                <h2 class="auth-title">Vérification OTP</h2>
+                <p class="auth-subtitle">Entrez le code reçu par email/SMS</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="otpEmail">Adresse e-mail</label>
+                <input type="email" id="otpEmail" placeholder="votre@email.com">
+            </div>
+            
+            <button class="btn-auth btn-primary" onclick="sendOTP()">
+                <i class="fas fa-paper-plane"></i>
+                Envoyer le code OTP
+            </button>
+            
+            <div id="otpInputContainer" class="hidden">
+                <h3>Entrez le code à 6 chiffres</h3>
+                <div class="otp-input">
+                    <input type="text" maxlength="1" class="otp-digit">
+                    <input type="text" maxlength="1" class="otp-digit">
+                    <input type="text" maxlength="1" class="otp-digit">
+                    <input type="text" maxlength="1" class="otp-digit">
+                    <input type="text" maxlength="1" class="otp-digit">
+                    <input type="text" maxlength="1" class="otp-digit">
+                </div>
+                <button class="btn-auth btn-primary" onclick="verifyOTP()">
+                    <i class="fas fa-check"></i>
+                    Vérifier
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Section -->
+    <div id="admin-section" class="auth-container hidden">
+        <div class="admin-dashboard">
+            <div class="auth-header">
+                <h2 class="auth-title">Tableau de bord Admin</h2>
+                <p class="auth-subtitle">Gestion des utilisateurs et vérifications</p>
+            </div>
+            
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h3>Total Utilisateurs</h3>
+                    <p id="totalUsers">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>En attente</h3>
+                    <p id="pendingUsers">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Vérifiés</h3>
+                    <p id="verifiedUsers">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Rejetés</h3>
+                    <p id="rejectedUsers">0</p>
+                </div>
+            </div>
+            
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Statut</th>
+                        <th>Date d'inscription</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                    <!-- User data will be populated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let users = [
+            {
+                id: 1,
+                name: "Jean Mukendi",
+                email: "jean.mukendi@example.com",
+                phone: "+243 123 456 789",
+                nationalId: "ID123456789",
+                status: "pending",
+                registrationDate: "2024-01-15",
+                qrCode: "QR_" + "JEAN_MUKENDI".toUpperCase().replace(/\s+/g, '_') + "_2024"
+            },
+            {
+                id: 2,
+                name: "Marie Nzambi",
+                email: "marie.nzambi@example.com",
+                phone: "+243 987 654 321",
+                nationalId: "ID987654321",
+                status: "verified",
+                registrationDate: "2024-01-10",
+                qrCode: "QR_" + "MARIE_NZAMBI".toUpperCase().replace(/\s+/g, '_') + "_2024"
+            },
+            {
+                id: 3,
+                name: "Pierre Lumumba",
+                email: "pierre.lumumba@example.com",
+                phone: "+243 555 123 456",
+                nationalId: "ID555123456",
+                status: "rejected",
+                registrationDate: "2024-01-05",
+                qrCode: "QR_" + "PIERRE_LUMUMBA".toUpperCase().replace(/\s+/g, '_') + "_2024"
+            }
+        ];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            // Set up form event listeners
+            document.getElementById('registrationForm').addEventListener('submit', handleRegistration);
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            
+            // Set up OTP input handling
+            setupOTPInputs();
+            
+            // Update admin dashboard
+            updateAdminDashboard();
+        }
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('qr-section').classList.add('hidden');
+            document.getElementById('otp-section').classList.add('hidden');
+            document.getElementById('admin-section').classList.add('hidden');
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Registration handling
+        function handleRegistration(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const userData = {
+                id: users.length + 1,
+                name: formData.get('fullName'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                nationalId: formData.get('nationalId'),
+                status: 'pending',
+                registrationDate: new Date().toISOString().split('T')[0],
+                qrCode: 'QR_' + formData.get('fullName').toUpperCase().replace(/\s+/g, '_') + '_' + new Date().getFullYear()
+            };
+            
+            // Add user to array (simulating database)
+            users.push(userData);
+            
+            // Show success message
+            showMessage('Inscription réussie! Vérifiez votre email pour confirmer votre compte.', 'success');
+            
+            // Clear form
+            event.target.reset();
+            
+            // Update admin dashboard
+            updateAdminDashboard();
+        }
+
+        // Login handling
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const email = formData.get('email');
+            const password = formData.get('password');
+            
+            // Find user (simulating database lookup)
+            const user = users.find(u => u.email === email);
+            
+            if (user) {
+                currentUser = user;
+                showMessage('Connexion réussie!', 'success');
+                
+                // Show QR code section
+                showSection('qr');
+                setTimeout(() => {
+                    generateQRCode(user);
+                }, 100);
+            } else {
+                showMessage('Email ou mot de passe incorrect.', 'error');
+            }
+        }
+
+        // QR Code functions
+        function generateQRCode(user) {
+            const qrContainer = document.getElementById('qrCodeContainer');
+            const statusElement = document.getElementById('verificationStatus');
+            
+            // Clear previous content
+            qrContainer.innerHTML = '';
+            
+            // Generate QR code
+            QRCode.toCanvas(qrContainer, user.qrCode, {
+                width: 200,
+                margin: 2,
+                color: {
+                    dark: '#000000',
+                    light: '#FFFFFF'
+                }
+            }, function(error) {
+                if (error) {
+                    qrContainer.innerHTML = '<p>Erreur lors de la génération du QR code</p>';
+                } else {
+                    // Add user info below QR code
+                    const userInfo = document.createElement('div');
+                    userInfo.style.marginTop = '1rem';
+                    userInfo.style.textAlign = 'center';
+                    userInfo.innerHTML = `
+                        <p><strong>${user.name}</strong></p>
+                        <p style="font-size: 0.9rem; color: #6b7280;">${user.email}</p>
+                        <p style="font-size: 0.8rem; color: #9ca3af;">ID: ${user.nationalId}</p>
+                    `;
+                    qrContainer.appendChild(userInfo);
+                }
+            });
+            
+            // Update status
+            statusElement.className = 'verification-status status-' + user.status;
+            statusElement.textContent = 'Statut: ' + getStatusText(user.status);
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'pending': 'En attente de vérification',
+                'verified': 'Vérifié',
+                'rejected': 'Rejeté'
+            };
+            return statusMap[status] || 'Inconnu';
+        }
+
+        function refreshQR() {
+            if (currentUser) {
+                showMessage('Actualisation du QR code...', 'success');
+                setTimeout(() => {
+                    generateQRCode(currentUser);
+                }, 500);
+            } else {
+                showMessage('Veuillez vous connecter d\'abord.', 'error');
+            }
+        }
+
+        function downloadQR() {
+            if (currentUser) {
+                const canvas = document.querySelector('#qrCodeContainer canvas');
+                if (canvas) {
+                    const link = document.createElement('a');
+                    link.download = 'qr-code-' + currentUser.name.replace(/\s+/g, '_') + '.png';
+                    link.href = canvas.toDataURL();
+                    link.click();
+                    showMessage('QR code téléchargé avec succès!', 'success');
+                } else {
+                    showMessage('QR code non disponible.', 'error');
+                }
+            } else {
+                showMessage('Veuillez vous connecter d\'abord.', 'error');
+            }
+        }
+
+        // OTP functions
+        function sendOTP() {
+            const email = document.getElementById('otpEmail').value;
+            if (!email) {
+                showMessage('Veuillez entrer une adresse email.', 'error');
+                return;
+            }
+            
+            // Simulate OTP sending
+            showMessage('Code OTP envoyé à ' + email, 'success');
+            document.getElementById('otpInputContainer').classList.remove('hidden');
+        }
+
+        function setupOTPInputs() {
+            const otpInputs = document.querySelectorAll('.otp-digit');
+            
+            otpInputs.forEach((input, index) => {
+                input.addEventListener('input', function(e) {
+                    if (e.target.value.length === 1) {
+                        if (index < otpInputs.length - 1) {
+                            otpInputs[index + 1].focus();
+                        }
+                    }
+                });
+                
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' && e.target.value.length === 0) {
+                        if (index > 0) {
+                            otpInputs[index - 1].focus();
+                        }
+                    }
+                });
+            });
+        }
+
+        function verifyOTP() {
+            const otpInputs = document.querySelectorAll('.otp-digit');
+            const otp = Array.from(otpInputs).map(input => input.value).join('');
+            
+            if (otp.length === 6) {
+                // Simulate OTP verification
+                showMessage('Code OTP vérifié avec succès!', 'success');
+                otpInputs.forEach(input => input.value = '');
+                document.getElementById('otpInputContainer').classList.add('hidden');
+            } else {
+                showMessage('Veuillez entrer un code à 6 chiffres.', 'error');
+            }
+        }
+
+        // Admin functions
+        function updateAdminDashboard() {
+            // Update statistics
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('pendingUsers').textContent = users.filter(u => u.status === 'pending').length;
+            document.getElementById('verifiedUsers').textContent = users.filter(u => u.status === 'verified').length;
+            document.getElementById('rejectedUsers').textContent = users.filter(u => u.status === 'rejected').length;
+            
+            // Update user table
+            const tableBody = document.getElementById('userTableBody');
+            tableBody.innerHTML = '';
+            
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td><span class="verification-status status-${user.status}">${getStatusText(user.status)}</span></td>
+                    <td>${user.registrationDate}</td>
+                    <td>
+                        ${user.status === 'pending' ? `
+                            <button class="action-btn btn-approve" onclick="approveUser(${user.id})">
+                                <i class="fas fa-check"></i> Approuver
+                            </button>
+                            <button class="action-btn btn-reject" onclick="rejectUser(${user.id})">
+                                <i class="fas fa-times"></i> Rejeter
+                            </button>
+                        ` : ''}
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function approveUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.status = 'verified';
+                updateAdminDashboard();
+                showMessage(`Utilisateur ${user.name} approuvé.`, 'success');
+            }
+        }
+
+        function rejectUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                user.status = 'rejected';
+                updateAdminDashboard();
+                showMessage(`Utilisateur ${user.name} rejeté.`, 'error');
+            }
+        }
+
+        // Utility functions
+        function showMessage(message, type) {
+            // Remove existing messages
+            const existingMessages = document.querySelectorAll('.success-message, .error-message');
+            existingMessages.forEach(msg => msg.remove());
+            
+            // Create new message
+            const messageDiv = document.createElement('div');
+            messageDiv.className = type === 'success' ? 'success-message' : 'error-message';
+            messageDiv.textContent = message;
+            
+            // Insert at the top of the current section
+            const currentSection = document.querySelector('.auth-container:not(.hidden)');
+            if (currentSection) {
+                currentSection.insertBefore(messageDiv, currentSection.firstChild);
+                
+                // Remove message after 5 seconds
+                setTimeout(() => {
+                    messageDiv.remove();
+                }, 5000);
+            }
+        }
+
+        // Export functions for global access
+        window.showSection = showSection;
+        window.refreshQR = refreshQR;
+        window.downloadQR = downloadQR;
+        window.sendOTP = sendOTP;
+        window.verifyOTP = verifyOTP;
+        window.approveUser = approveUser;
+        window.rejectUser = rejectUser;
+    </script>
+</body>
+</html>
